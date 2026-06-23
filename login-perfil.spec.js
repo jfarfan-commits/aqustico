@@ -1,0 +1,35 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://aqustico.com/home');
+  await page.locator('.mat-icon.notranslate.mat-mdc-menu-trigger > svg').click();
+  await page.getByRole('menuitem', { name: 'Iniciar Sesión' }).click();
+  await page.locator('.mat-mdc-form-field-infix').click();
+  await page.getByRole('textbox', { name: 'Ej: 584241233323 o' }).fill('584122412536');
+  await page.getByRole('button', { name: 'Iniciar sesión' }).click();
+  await page.locator('svg').nth(1).click();
+  await page.getByRole('menuitem', { name: 'Perfil' }).click();
+  await page.getByRole('button', { name: 'Perfil' }).click();
+  await page.getByRole('button', { name: 'Editar Perfil' }).click();
+  await page.getByRole('textbox', { name: 'Ingresa tu nombre' }).click();
+  await page.getByRole('textbox', { name: 'Ingresa tu nombre' }).fill('Jesika ');
+  await page.getByRole('textbox', { name: 'Ingresa tu apellido' }).click();
+  await page.getByRole('textbox', { name: 'Ingresa tu apellido' }).fill('Farfán ');
+  await page.getByRole('textbox', { name: 'Ingresa tu email' }).click();
+  await page.getByRole('textbox', { name: 'Ingresa tu email' }).press('ArrowLeft');
+  await page.getByRole('textbox', { name: 'Ingresa tu email' }).press('ArrowLeft');
+  await page.getByRole('textbox', { name: 'Ingresa tu email' }).press('ArrowLeft');
+  await page.getByRole('textbox', { name: 'Ingresa tu email' }).press('ArrowLeft');
+  await page.getByRole('textbox', { name: 'Ingresa tu email' }).press('ArrowLeft');
+  await page.getByRole('textbox', { name: 'Ingresa tu email' }).press('ArrowLeft');
+  await page.getByRole('textbox', { name: 'Ingresa tu email' }).fill('Jfarfan1@androvent.com');
+  await page.getByRole('textbox', { name: 'Ingresa tu nombre' }).click();
+  await page.getByRole('textbox', { name: 'Ingresa tu nombre' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Ingresa tu nombre' }).fill('Jesika J');
+  await page.getByRole('textbox', { name: 'Ingresa tu nombre' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Ingresa tu apellido' }).click();
+  await page.getByRole('textbox', { name: 'Ingresa tu apellido' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Ingresa tu apellido' }).fill('Farfán M');
+  await page.getByRole('button', { name: 'Guardar' }).click();
+  await page.getByText('Perfil actualizado').click();
+});

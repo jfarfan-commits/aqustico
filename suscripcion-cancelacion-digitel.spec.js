@@ -1,0 +1,33 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://prepro.conectium.com/aqustico-qa/home');
+  await page.locator('.mat-icon.notranslate.mat-mdc-menu-trigger > svg').click();
+  await page.locator('#prueba-gratis').click();
+  await page.locator('#suscripcion-digitel').click();
+  await page.getByRole('textbox', { name: 'Nombre' }).click();
+  await page.getByRole('textbox', { name: 'Nombre' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Nombre' }).fill('J');
+  await page.getByRole('textbox', { name: 'Nombre' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Nombre' }).fill('Jesika');
+  await page.getByRole('textbox', { name: 'Apellido' }).click();
+  await page.getByRole('textbox', { name: 'Apellido' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Apellido' }).fill('F');
+  await page.getByRole('textbox', { name: 'Apellido' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Apellido' }).fill('Farfan');
+  await page.getByRole('combobox', { name: '0412' }).locator('svg').click();
+  await page.locator('#mat-option-0').getByText('0412').click();
+  await page.getByRole('textbox', { name: 'Ej.' }).click();
+  await page.getByRole('textbox', { name: 'Ej.' }).fill('2412535');
+  await page.getByRole('textbox', { name: 'Email' }).click();
+  await page.getByRole('textbox', { name: 'Email' }).fill('jfarfan@androvent.com');
+  await page.getByRole('button', { name: 'Aceptar' }).click();
+  await page.getByRole('button', { name: 'Ir al Inicio' }).click();
+  await page.locator('svg').nth(1).click();
+  await page.getByRole('menuitem', { name: 'Perfil' }).click();
+  await page.getByRole('button', { name: 'Manejar Suscripción' }).click();
+  await page.getByText('Cancelar Suscripción').click();
+  await page.getByRole('button', { name: 'Cancelar Suscripción' }).click();
+  await page.getByRole('button', { name: 'Cancelar Suscripción' }).click();
+  await page.getByText('Tu suscripción ha sido').click();
+});
